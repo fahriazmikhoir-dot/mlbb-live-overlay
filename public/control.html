@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BintangOverlay MLBB — Overlay Bintang &amp; Winrate untuk Live Streaming</title>
+  <meta name="description" content="Overlay live streaming Mobile Legends: Bang Bang. Bintang, rank, dan winrate tampil otomatis dari Role ID + Server ID. Transparan, siap untuk OBS, Streamlabs, dan TikTok Live Studio.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/control.css">
+</head>
+<body class="page page--control">
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar__in">
+      <a class="brand" href="/" aria-label="BintangOverlay MLBB">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.3l2.95 5.97 6.6.96-4.77 4.66 1.12 6.56L12 17.36l-5.9 3.09 1.12-6.56L2.45 9.23l6.6-.96L12 2.3z"/></svg>
+        </span>
+        <span class="brand__name">Bintang<span>Overlay</span></span>
+        <span class="brand__badge">MLBB</span>
+      </a>
+
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a href="#studio" class="is-active">Studio</a>
+        <a href="#rank-list">Daftar Rank</a>
+        <a href="/ranks">Galeri Rank</a>
+        <a href="/overlay?demo=1" target="_blank" rel="noopener">Demo Overlay</a>
+      </nav>
+
+      <div class="status-pill" id="serverPill" title="Status server lokal">
+        <i></i><span class="status-pill__text" id="serverPillText">Server lokal aktif</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.3l2.95 5.97 6.6.96-4.77 4.66 1.12 6.56L12 17.36l-5.9 3.09 1.12-6.56L2.45 9.23l6.6-.96L12 2.3z"/></svg>
+        Overlay stream Mobile Legends
+      </span>
+      <h1>Tunjukkan <span class="grad">bintang &amp; winrate</span> MLBB kamu di setiap stream.</h1>
+      <p>Cukup masukkan Role ID dan Server ID. Rank, bintang, winrate, dan jumlah match diambil otomatis dari profil publik MLBB — lalu tampil rapi sebagai overlay transparan di OBS, Streamlabs, atau TikTok Live Studio.</p>
+      <ul class="hero__chips">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Bintang &amp; tier otomatis</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Winrate ranked / semua mode</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>10 emblem rank lengkap</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Transparan, siap OBS</li>
+      </ul>
+    </section>
+
+    <section class="studio" id="studio" aria-label="Studio overlay">
+      <!-- 01 — Form pencarian -->
+      <form class="card form-card" id="lookupForm" novalidate autocomplete="off">
+        <div class="card__head">
+          <span class="step">01</span>
+          <div>
+            <h2>Masukkan akun MLBB</h2>
+            <p>Buka profil di game, lalu salin angka di bawah nama dan angka di dalam tanda kurung: <code>123456789 (1234)</code>.</p>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <label class="field" for="inputId">
+            <span>Role ID</span>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+              <input id="inputId" name="id" type="text" inputmode="numeric" placeholder="Contoh: 123456789" maxlength="32" spellcheck="false" autocomplete="off" aria-describedby="fieldHint">
+            </div>
+          </label>
+          <label class="field" for="inputZone">
+            <span>Server ID <small>(Zone)</small></span>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+              <input id="inputZone" name="zone" type="text" inputmode="numeric" placeholder="1234" maxlength="12" spellcheck="false" autocomplete="off">
+            </div>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <div class="segmented" data-control="mode" role="group" aria-label="Mode statistik">
+            <button type="button" class="seg is-active" data-value="ranked" aria-pressed="true">Ranked</button>
+            <button type="button" class="seg" data-value="overall" aria-pressed="false">Semua Mode</button>
+            <button type="button" class="seg" data-value="classic" aria-pressed="false">Classic</button>
+          </div>
+          <div class="samples" aria-label="Contoh akun">
+            <span>Contoh:</span>
+            <button type="button" class="sample-chip" data-sample="demo" title="Coba data contoh (demo) tanpa mengambil data akun asli">Demo</button>
+          </div>
+        </div>
+
+        <p class="field-hint" id="fieldHint">Boleh juga tempel format lengkap <code>123456789 (1234)</code> di kolom Role ID — Server ID terisi otomatis.</p>
+
+        <div class="error-box" id="formError" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9.2 16H2.8L12 4z"/><path d="M12 10v4.2"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></svg>
+          <div>
+            <strong id="errorTitle">Gagal mengambil data</strong>
+            <p id="errorText"></p>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--lg btn--block" id="btnLookup" type="submit">
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span class="btn__label" id="btnLookupLabel">Tampilkan Overlay</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+
+        <p class="privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          Hanya membaca data publik di game. Tanpa login, tanpa password, tanpa OTP.
+        </p>
+      </form>
+
+      <!-- Preview -->
+      <aside class="card preview-card" aria-label="Pratinjau overlay">
+        <div class="preview__bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="preview__addr" title="URL overlay yang sedang dipratinjau">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span id="previewAddr">/overlay</span>
+          </div>
+          <button type="button" class="icon-btn" id="btnReloadPreview" title="Muat ulang pratinjau" aria-label="Muat ulang pratinjau">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.4L4 8.2"/><path d="M4 4v4.2h4.2"/><path d="M4 13a8 8 0 0 0 14.5 4.4L20 15.8"/><path d="M20 20v-4.2h-4.2"/></svg>
+          </button>
+        </div>
+
+        <div class="preview-stage" id="previewStage" data-backdrop="checker">
+          <div class="preview-holder" id="previewHolder">
+            <iframe id="previewFrame" title="Pratinjau overlay MLBB" src="/overlay" loading="eager"></iframe>
+          </div>
+        </div>
+
+        <div class="preview__controls">
+          <div class="segmented segmented--sm" data-control="backdrop" role="group" aria-label="Latar pratinjau">
+            <button type="button" class="seg is-active" data-value="checker" aria-pressed="true">Transparan</button>
+            <button type="button" class="seg" data-value="dark" aria-pressed="false">Gelap</button>
+            <button type="button" class="seg" data-value="bright" aria-pressed="false">Terang</button>
+          </div>
+          <span class="preview__dims" id="previewDims">860 × 250 px</span>
+        </div>
+
+        <p class="preview__note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+          <span>Pola kotak-kotak hanya untuk pratinjau. Di OBS, latar overlay ini benar-benar transparan. Coba tombol <b>Terang</b> untuk melihat tampilan di atas gameplay terang.</span>
+        </p>
+      </aside>
+
+      <!-- Hasil data pemain -->
+      <section class="card result-card" id="resultCard" aria-live="polite" hidden>
+        <div class="result__top">
+          <div class="result__who">
+            <span class="result__avatar">
+              <span class="result__avatar-fallback" id="resAvatarFallback">?</span>
+              <img id="resAvatar" alt="" referrerpolicy="no-referrer">
+            </span>
+            <div class="result__who-text">
+              <h2 id="resName">—</h2>
+              <p id="resMeta">—</p>
+            </div>
+          </div>
+          <div class="result__rank" id="resRank">
+            <img id="resRankIcon" alt="">
+            <div>
+              <strong id="resRankName">—</strong>
+              <span id="resRankNote">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result__stats" id="resStats"></div>
+
+        <div class="result__foot">
+          <span id="resFetch">—</span>
+          <i></i>
+          <span id="resUpdated">—</span>
+        </div>
+        <p class="result__warn" id="resWarn" hidden></p>
+      </section>
+
+      <!-- 02 — Pengaturan & URL -->
+      <section class="card obs-card" id="obsCard">
+        <div class="card__head">
+          <span class="step">02</span>
+          <div>
+            <h2>Atur tampilan &amp; URL overlay</h2>
+            <p>Setiap perubahan langsung diperbarui di pratinjau dan URL di bawah.</p>
+          </div>
+        </div>
+
+        <div class="option-row">
+          <div class="option-group">
+            <span class="option-label">Layout overlay</span>
+            <div class="segmented segmented--sm" data-control="layout" role="group" aria-label="Layout overlay">
+              <button type="button" class="seg is-active" data-value="wide" aria-pressed="true">Wide</button>
+              <button type="button" class="seg" data-value="card" aria-pressed="false">Kartu</button>
+              <button type="button" class="seg" data-value="mini" aria-pressed="false">Mini</button>
+            </div>
+          </div>
+          <div class="option-group">
+            <span class="option-label">Perbarui data tiap</span>
+            <div class="segmented segmented--sm" data-control="refresh" role="group" aria-label="Interval pembaruan data">
+              <button type="button" class="seg" data-value="30" aria-pressed="false">30 dtk</button>
+              <button type="button" class="seg is-active" data-value="60" aria-pressed="true">60 dtk</button>
+              <button type="button" class="seg" data-value="120" aria-pressed="false">120 dtk</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="option-group option-group--toggles">
+          <span class="option-label">Tampilkan di overlay</span>
+          <div class="toggles">
+            <label class="toggle"><input type="checkbox" data-hide="avatar" checked><span class="toggle__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="toggle__label">Avatar</span></label>
+            <label class="toggle"><input type="checkbox" data-hide="level" checked><span class="toggle__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="toggle__label">Level</span></label>
+            <label class="toggle"><input type="checkbox" data-hide="progress" checked><span class="toggle__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="toggle__label">Bar progres</span></label>
+            <label class="toggle"><input type="checkbox" data-hide="updated" checked><span class="toggle__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="toggle__label">Jam update</span></label>
+            <label class="toggle"><input type="checkbox" data-hide="live" checked><span class="toggle__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="toggle__label">Badge LIVE</span></label>
+          </div>
+        </div>
+
+        <div class="url-block">
+          <label class="option-label" for="overlayUrl">URL Browser Source</label>
+          <div class="url-box">
+            <input id="overlayUrl" type="text" readonly spellcheck="false" placeholder="Isi Role ID &amp; Server ID lalu tekan Tampilkan Overlay…" aria-label="URL overlay untuk OBS">
+            <button type="button" class="icon-btn" id="btnCopyIcon" title="Salin URL overlay" aria-label="Salin URL overlay" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="obs-actions">
+          <button type="button" class="btn btn--primary obs-actions__copy" id="btnCopyUrl" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+            <span id="btnCopyUrlLabel">Salin URL Overlay</span>
+          </button>
+          <a class="btn btn--ghost" id="btnOpenOverlay" href="/overlay" target="_blank" rel="noopener" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 13v4.5A2.5 2.5 0 0 1 15.5 20h-8A2.5 2.5 0 0 1 5 17.5v-8A2.5 2.5 0 0 1 7.5 7H12"/></svg>
+            Buka di tab baru
+          </a>
+        </div>
+
+        <p class="obs-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
+          <span>Ukuran Browser Source disarankan <b id="obsDims">860 × 250 px</b>. Data diperbarui otomatis tiap <b id="obsRefresh">60 detik</b>; biarkan jendela server tetap terbuka selama siaran.</span>
+        </p>
+      </section>
+
+      <!-- 03 — Langkah OBS -->
+      <section class="card steps-card">
+        <div class="card__head">
+          <span class="step">03</span>
+          <div>
+            <h2>Pasang di OBS / Streamlabs / TikTok Live Studio</h2>
+            <p>Tiga langkah singkat, tanpa plugin tambahan.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-item__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+            </span>
+            <strong>Salin URL overlay</strong>
+            <p>Tekan <b>Salin URL Overlay</b> di atas. URL sudah memuat ID, mode winrate, dan pilihan tampilanmu.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-item__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+            </span>
+            <strong>Tambah Browser Source</strong>
+            <p>OBS / Streamlabs: <b>Sources → + → Browser</b>. TikTok Live Studio: <b>Widget → Browser</b>, lalu tempel URL.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-item__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>
+            </span>
+            <strong>Atur ukuran &amp; posisi</strong>
+            <p>Samakan lebar &amp; tinggi dengan ukuran yang disarankan, lalu geser overlay ke pojok atau atas layar. Latar sudah transparan.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Galeri ringkas semua rank -->
+    <section class="rank-showcase" id="rank-list" aria-label="Daftar rank Mobile Legends">
+      <div class="section-head">
+        <div>
+          <h2>Sepuluh emblem rank MLBB</h2>
+          <p>Gambar rank berganti otomatis mengikuti tier pemain — dari Warrior sampai Mythical Immortal.</p>
+        </div>
+        <a class="link-more" href="/ranks">
+          Buka galeri lengkap
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="rank-strip" id="rankStrip" aria-live="polite">
+        <div class="rank-mini-skeleton"></div>
+        <div class="rank-mini-skeleton"></div>
+        <div class="rank-mini-skeleton"></div>
+        <div class="rank-mini-skeleton"></div>
+        <div class="rank-mini-skeleton"></div>
+        <div class="rank-mini-skeleton"></div>
+        <div class="rank-mini-skeleton"></div>
+        <div class="rank-mini-skeleton"></div>
+        <div class="rank-mini-skeleton"></div>
+        <div class="rank-mini-skeleton"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__grid">
+        <p><strong>BintangOverlay MLBB</strong> — proyek lokal untuk kreator. Bukan produk resmi Moonton. Data &amp; aset rank Mobile Legends: Bang Bang adalah milik Moonton; diambil lewat protokol komunitas tidak resmi <a href="https://github.com/HiuraKiyowoo/mlbb-stalk" target="_blank" rel="noopener">mlbb-stalk</a> (lisensi MIT) oleh Arsyilla &amp; HiuraKiyowoo. Gunakan dengan bijak.</p>
+        <div class="footer__meta">
+          <span>v1.0.0</span>
+          <span>Font: Sora &amp; Plus Jakarta Sans (OFL)</span>
+          <span><a href="/ranks">Galeri Rank</a> · <a href="/api/health" target="_blank" rel="noopener">Status API</a></span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">BintangOverlay membutuhkan JavaScript untuk mengambil dan menampilkan data pemain.</div>
+  </noscript>
+
+  <script type="module" src="/js/control.js"></script>
+</body>
+</html>

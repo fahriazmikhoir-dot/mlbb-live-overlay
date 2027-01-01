@@ -1,0 +1,15 @@
+{
+  "name": "bintang-overlay-mlbb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Overlay live streaming Mobile Legends: Bang Bang — bintang, winrate, dan gambar rank otomatis dari ID + Server ID.",
+  "type": "module",
+  "main": "server.mjs",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "start": "node server.mjs --open",
+    "serve": "node server.mjs"
+  }
+}

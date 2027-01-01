@@ -1,0 +1,37 @@
+# Dependency & runtime lokal
+node_modules/
+runtime/
+.npm/
+.cache/
+
+# Data lokal & cache (dapat berisi data akun MLBB yang pernah dicari)
+data/
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & kredensial lokal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.local
+secrets.*
+credentials.*
+
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
