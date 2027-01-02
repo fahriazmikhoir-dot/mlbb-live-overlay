@@ -21,33 +21,35 @@ Overlay live streaming **Mobile Legends: Bang Bang** yang menampilkan **rank, bi
 
 ---
 
-## Kebutuhan
+## Download & Requirements
 
-| Platform | Cara menjalankan |
+### Download
+
+| Package | Link |
 | --- | --- |
-| **Windows 10/11** | Pasang Node.js **22.15+**, lalu klik dua kali `start.bat` (atau `npm start`). Jika folder `runtime\node.exe` ada, launcher memakainya lebih dulu; jika tidak, launcher memakai `node` dari PATH. |
-| **macOS / Linux** | Butuh Node.js **22.15+** (protokol memakai zstd dari `node:zlib`). Jalankan `chmod +x start.sh && ./start.sh` (atau `sh start.sh`) / `node server.mjs --open`. |
+| **BintangOverlay MLBB v1.0.0 (ZIP)** | [Download MLBB-Live-Overlay-v1.0.0.zip](https://github.com/user-attachments/files/37081670/MLBB-Live-Overlay-v1.0.0.zip) |
+| **Source code (GitHub)** | [Repository](https://github.com/fahriazmikhoir-dot/mlbb-live-overlay) · [Download source ZIP](https://github.com/fahriazmikhoir-dot/mlbb-live-overlay/archive/refs/heads/main.zip) |
 
-> Repository publik ini **tidak menyertakan** folder `runtime/` (Node.js portable) maupun `node_modules/`. Pasang Node.js dari situs resmi <https://nodejs.org>.
->
-> Tidak ada `npm install` yang wajib — proyek ini hanya memakai modul bawaan Node.js. Menjalankan `npm install` tetap aman dan tidak memasang paket apa pun.
+### Requirements
 
----
+| Requirement | Details |
+| --- | --- |
+| **Node.js 22.15+** | **Required.** Download and install the Node.js LTS runtime from the official website: [Node.js Runtime (Required)](https://nodejs.org/en/download). |
+| **Operating system** | Windows 10/11, Linux, or macOS. |
+| **Internet connection** | Required to fetch MLBB player data, rank emblems, and avatars. |
+| **npm dependencies** | None — BintangOverlay only uses Node.js built-in modules, so `npm install` is not required. |
 
-## Instalasi
+> **Install Node.js first.** BintangOverlay cannot run without Node.js. This public repository does not include the portable `runtime/` folder, so `start.bat` and `start.sh` rely on the Node.js runtime installed on your computer. After installing, verify with `node --version` — it should print `v22.15.0` or newer.
 
-```bash
-git clone https://github.com/<username>/<repo>.git mlbb-live-overlay
-cd mlbb-live-overlay
-```
+### Installation
 
-Atau unduh repository sebagai ZIP lalu ekstrak ke folder mana pun.
-
-Tidak ada dependency yang perlu dipasang. Jika ingin memeriksa `package.json`:
-
-```bash
-npm install
-```
+1. Install **Node.js 22.15+** as described in **Requirements** above.
+2. Download the application ZIP from the table above and extract it to any folder (it extracts to `mlbb-live-overlay-public/`), **or** clone the repository:
+   ```bash
+   git clone https://github.com/fahriazmikhoir-dot/mlbb-live-overlay.git
+   cd mlbb-live-overlay
+   ```
+3. Start BintangOverlay with the launcher for your platform — **Windows:** double-click `start.bat`; **Linux / macOS:** open a terminal in the project folder and run `chmod +x start.sh && ./start.sh`. See **Menjalankan** below for all run commands and options.
 
 ---
 
@@ -309,7 +311,7 @@ File `.env` sudah dikecualikan di `.gitignore` — jangan pernah meng-commit kre
 | Overlay menampilkan pesan "URL overlay belum lengkap" | `id` harus 4–15 angka dan `zone` 1–7 angka. Salin ulang URL dari panel Studio. |
 | Avatar tidak muncul | Avatar diambil dari CDN Moonton (`akmpicture.youngjoygame.com`); jika gagal dimuat, inisial nama ditampilkan. Pastikan internet aktif. |
 | Ingin mereset cache | Tutup server, hapus `data/cache.json` (atau folder `data/`), jalankan lagi. |
-| Launcher bilang Node.js tidak ditemukan | Pasang Node.js 22.15+ dari <https://nodejs.org>, pastikan `node` ada di PATH, lalu jalankan `node server.mjs --open`. |
+| Launcher bilang Node.js tidak ditemukan | Pasang Node.js 22.15+ (lihat **Download & Requirements**), pastikan `node` ada di PATH, lalu jalankan `node server.mjs --open`. |
 | `./start.sh` tidak bisa dieksekusi | Jalankan `chmod +x start.sh` atau langsung `sh start.sh`. |
 
 ---
